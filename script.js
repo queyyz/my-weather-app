@@ -49,7 +49,17 @@ async function getForecast(city) {
         displayForecast(data);
     } catch (error) {
         console.error('Error getForecast:', error);
+        showForecastError();
     }
+}
+
+function showForecastError() {
+    removeForecast();
+
+    forecastContainer = document.createElement('p');
+    forecastContainer.classList.add('error');
+    forecastContainer.textContent = 'ไม่สามารถโหลดพยากรณ์อากาศได้ กรุณาลองใหม่อีกครั้ง';
+    weatherInfoContainer.appendChild(forecastContainer);
 }
 
 function displayForecast(data) {
