@@ -128,8 +128,7 @@ function displayWeather(data) {
     `;
     weatherInfoContainer.innerHTML = weatherHtml;
 
-    changeBackgroundByTime(timezone);
-    changeBackgroundByTemperature(temp);
+    changeBackground(timezone, temp);
 
     const forecastBtn = document.getElementById('forecast-btn');
     forecastBtn.addEventListener('click', () => {
@@ -138,25 +137,19 @@ function displayWeather(data) {
 }
 
 function getLocalHour(timezoneOffset) {
-    const nowUTC = new Date().getTime() + (new Date().getTimezoneOffset() * -60000);
-    const localTime = new Date(nowUTC + timezoneOffset * 1000);
-    return localTime.getHours();
+    // เลื่อนเวลาตาม timezone ของเมือง แล้วอ่านเป็น UTC จึงไม่ขึ้นกับเวลาของเครื่องผู้ใช้
+    return new Date(Date.now() + timezoneOffset * 1000).getUTCHours();
 }
 
-function changeBackgroundByTime(timezoneOffset) {
+// กลางวันใช้สีตามอุณหภูมิ กลางคืนใช้พื้นหลังมืด
+function changeBackground(timezoneOffset, temp) {
     const hour = getLocalHour(timezoneOffset);
-    const isMorning = hour >= 6 && hour < 18;
+    const isDaytime = hour >= 6 && hour < 18;
 
-    let gradient = '';
-
-    if (isMorning) {
-        gradient = 'linear-gradient(to bottom, #ffcc00ff, #e7daa7ff)';
-    } else {
-        gradient = 'linear-gradient(to bottom, #2c3e50, #0f434bff)';
-    }
-
-    if (appContainer) {
-        appContainer.style.background = gradient;
+    if (isDaytime) {
+        changeBackgroundByTemperature(temp);
+    } else if (appContainer) {
+        appContainer.style.background = 'linear-gradient(to bottom, #2c3e50, #0f434bff)';
     }
 }
 
