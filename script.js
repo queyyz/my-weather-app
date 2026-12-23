@@ -39,7 +39,6 @@ async function getWeather(city) {
 }
 
 async function getForecast(city) {
-    console.log('เรียก getForecast สำหรับเมือง:', city);
     const apiUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric&lang=th`;
 
     try {
@@ -47,7 +46,6 @@ async function getForecast(city) {
         if (!response.ok) throw new Error('ไม่สามารถโหลดพยากรณ์อากาศได้');
 
         const data = await response.json();
-        console.log('ข้อมูล forecast ที่ได้:', data);
         displayForecast(data);
     } catch (error) {
         console.error('Error getForecast:', error);
@@ -55,12 +53,10 @@ async function getForecast(city) {
 }
 
 function displayForecast(data) {
-    console.log('เริ่ม displayForecast');
     removeForecast();
 
     forecastContainer = document.createElement('div');
     forecastContainer.classList.add('forecast-container');
-    forecastContainer.style.border = '1px solid red';
 
     const forecastList = data.list;
     
@@ -106,7 +102,6 @@ function displayForecast(data) {
     `;
 
     weatherInfoContainer.appendChild(forecastContainer);
-    console.log('แสดง forecast เรียบร้อย');
 }
 
 function removeForecast() {
