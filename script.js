@@ -6,6 +6,7 @@ const weatherInfoContainer = document.querySelector('#weather-info-container');
 const appContainer = document.querySelector('.app-container');
 
 let forecastContainer = null; // ตัวแปรเก็บ container พยากรณ์ 5 วัน
+let latestRequestId = 0; // ใช้ข้ามผลพยากรณ์ของคำขอเก่าที่ตอบกลับมาช้า
 
 searchForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -20,6 +21,7 @@ searchForm.addEventListener('submit', (event) => {
 });
 
 async function getWeather(city) {
+    latestRequestId++;
     weatherInfoContainer.innerHTML = `<p>กำลังโหลดข้อมูล...</p>`;
     const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=th`;
 
@@ -41,15 +43,27 @@ async function getWeather(city) {
 async function getForecast(city) {
     const apiUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric&lang=th`;
 
+    const requestId = ++latestRequestId;
     try {
         const response = await fetch(apiUrl);
         if (!response.ok) throw new Error('ไม่สามารถโหลดพยากรณ์อากาศได้');
 
         const data = await response.json();
+        if (requestId !== latestRequestId) return;
         displayForecast(data);
     } catch (error) {
         console.error('Error getForecast:', error);
+        if (requestId === latestRequestId) showForecastError();
     }
+}
+
+function showForecastError() {
+    removeForecast();
+
+    forecastContainer = document.createElement('p');
+    forecastContainer.classList.add('error');
+    forecastContainer.textContent = 'ไม่สามารถโหลดพยากรณ์อากาศได้ กรุณาลองใหม่อีกครั้ง';
+    weatherInfoContainer.appendChild(forecastContainer);
 }
 
 function displayForecast(data) {
