@@ -21,7 +21,7 @@ searchForm.addEventListener('submit', (event) => {
 
 async function getWeather(city) {
     weatherInfoContainer.innerHTML = `<p>กำลังโหลดข้อมูล...</p>`;
-    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=th`;
+    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric&lang=th`;
 
     try {
         const response = await fetch(apiUrl);
@@ -39,7 +39,7 @@ async function getWeather(city) {
 }
 
 async function getForecast(city) {
-    const apiUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric&lang=th`;
+    const apiUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric&lang=th`;
 
     try {
         const response = await fetch(apiUrl);
